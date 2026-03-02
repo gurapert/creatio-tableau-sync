@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: creatio-tableau-sync
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: CREATIO_URL
+        sync: false
+      - key: CREATIO_CLIENT_ID
+        sync: false
+      - key: CREATIO_CLIENT_SECRET
+        sync: false
+      - key: CREATIO_IDENTITY_URL
+        sync: false
+      - key: TABLEAU_SERVER
+        sync: false
+      - key: TABLEAU_SITE
+        sync: false
+      - key: TABLEAU_TOKEN_NAME
+        sync: false
+      - key: TABLEAU_TOKEN_SECRET
+        sync: false
+      - key: TABLEAU_PROJECT
+        sync: false
+      - key: API_KEY
+        sync: false
